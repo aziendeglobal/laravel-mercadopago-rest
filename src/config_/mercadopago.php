@@ -1,7 +1,7 @@
 <?php
 
 return [
-    // Token de acceso (Recomendado hoy en día)
+    // Token de acceso (Recomendado hoy en día)-
     'app_access_token'  => env('MP_ACCESS_TOKEN', ''),
     
     // Credenciales Legacy (Client ID / Secret)
