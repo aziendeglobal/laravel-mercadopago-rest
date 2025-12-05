@@ -29,13 +29,14 @@ Instala el paquete mediante Composer:
 composer require aziendeglobal/laravel-mercadopago-rest
 
 
-Configuración
+## Configuración
 
     Publicar el archivo de configuración:
 
     Esto creará el archivo config/mercadopago.php.
     Bash
 
+```bash
 php artisan vendor:publish --tag=mercadopago-config
 
 Configurar Variables de Entorno:
@@ -43,6 +44,7 @@ Configurar Variables de Entorno:
 Agrega tus credenciales en el archivo .env. Se recomienda encarecidamente usar el ACCESS_TOKEN para integraciones modernas.
 Fragmento de código
 
+```bash
     # Credenciales (Obtenidas en developers.mercadopago.com)
     MP_ACCESS_TOKEN=APP_USR-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 
@@ -53,7 +55,7 @@ Fragmento de código
     MP_APP_ID=
     MP_APP_SECRET=
 
-⚡ Uso Rápido (Facade)
+## ⚡ Uso Rápido (Facade)
 
 El paquete incluye un Facade MP para acceder rápidamente a los métodos de forma estática.
 Crear una Preferencia de Pago (Checkout Pro)
@@ -61,6 +63,7 @@ Crear una Preferencia de Pago (Checkout Pro)
 Este es el flujo para redirigir al usuario a pagar a Mercado Pago.
 PHP
 
+```bash
 use MP;
 
 public function createPreference()
@@ -97,10 +100,11 @@ public function createPreference()
     }
 }
 
-📡 Recibir Notificaciones (Webhooks)
+## 📡 Recibir Notificaciones (Webhooks)
 
 Para recibir actualizaciones de estado de pagos en tiempo real (cuando el pago se acredita), configura una ruta en tu api.php.
 
+```bash
 1. Definir la ruta:
 PHP
 
@@ -144,12 +148,13 @@ class PaymentController extends Controller
     }
 }
 
-🧪 Pruebas y Sandbox
+## 🧪 Pruebas y Sandbox
 Activar modo Sandbox
 
 Puedes forzar el modo Sandbox en tiempo de ejecución. Esto hará que las peticiones vayan al entorno de pruebas.
 PHP
 
+```bash
 MP::sandbox_mode(true);
 
 Crear Usuarios de Prueba
@@ -166,11 +171,12 @@ $testUser = MP::create_user_test([
 echo "Email: " . $testUser['response']['email']; 
 echo "Pass: " . $testUser['response']['password']; 
 
-🔄 Suscripciones (Preapproval)
+## 🔄 Suscripciones (Preapproval)
 
 Para cobros recurrentes (débitos automáticos).
 PHP
 
+```bash
 $preapproval_data = [
     "payer_email" => "cliente@test.com",
     "back_url" => "[https://mitienda.com/success](https://mitienda.com/success)",
@@ -189,7 +195,7 @@ $subscription = MP::create_preapproval_payment($preapproval_data);
 // Redirigir al usuario a suscribirse
 return redirect($subscription['response']['init_point']);
 
-🛠️ Métodos Disponibles
+## 🛠️ Métodos Disponibles
 Pagos (Collections)
 
     MP::get_payment($id)
@@ -231,11 +237,12 @@ $res = MP::get('/v1/payment_methods');
 // POST
 $res = MP::post('/v1/advanced_payments', $dataArray);
 
-💉 Inyección de Dependencias
+## 💉 Inyección de Dependencias
 
 Si prefieres no usar Facades, puedes inyectar la clase directamente en tus controladores.
 PHP
 
+```bash
 use AziendeGlobal\LaravelMercadoPago\MP;
 
 class PaymentController extends Controller
@@ -253,7 +260,7 @@ class PaymentController extends Controller
     }
 }
 
-📝 Estructura de Respuesta
+## 📝 Estructura de Respuesta
 
 Todas las respuestas de la librería siguen este formato estandarizado para facilitar el manejo de errores:
 PHP
@@ -263,6 +270,6 @@ PHP
     "response" => [ ... ] // JSON decodificado de Mercado Pago con la data
 ]
 
-Licencia
+## Licencia
 
 The MIT License (MIT). Por favor ve el Archivo de Licencia para más información.
