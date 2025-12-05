@@ -1,0 +1,33 @@
+{
+    "name": "aziendeglobal/laravel-mercadopago-rest",
+    "description": "Integración optimizada de Mercado Pago para Laravel usando HTTP Client nativo.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Tu Nombre",
+            "email": "tu@email.com"
+        }
+    ],
+    "require": {
+        "php": "^7.4|^8.0",
+        "illuminate/support": "^8.0|^9.0|^10.0|^11.0",
+        "illuminate/http": "^8.0|^9.0|^10.0|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AziendeGlobal\\LaravelMercadoPago\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AziendeGlobal\\LaravelMercadoPago\\Providers\\MercadoPagoServiceProvider"
+            ],
+            "aliases": {
+                "MP": "AziendeGlobal\\LaravelMercadoPago\\Facades\\MP"
+            }
+        }
+    },
+    "minimum-stability": "stable"
+}
